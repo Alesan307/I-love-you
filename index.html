@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta Especial</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow:hidden;
+    font-family: 'Georgia', serif;
+}
+
+/* Corazones flotando */
+.corazon{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    from{transform:translateY(100vh) scale(0.5); opacity:1;}
+    to{transform:translateY(-10vh) scale(1.2); opacity:0;}
+}
+
+/* Botón */
+button{
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4d6d;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Carta */
+.carta{
+    display:none;
+    background:white;
+    width:380px;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    text-align:center;
+    animation:aparecer 1s ease;
+}
+
+.carta h2{
+    color:#ff4d6d;
+}
+
+.carta p{
+    color:#333;
+}
+
+.fotos{
+    margin-top:15px;
+}
+
+.fotos img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:15px;
+    margin:5px;
+    box-shadow:0 8px 15px rgba(0,0,0,0.2);
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+<body>
+
+<button id="boton" onclick="abrirCarta()">Abrir Carta ❤️</button>
+
+<div class="carta" id="carta">
+    <h2>mi princesita ❤️</h2>
+    <p>
+       No se en que momento te volviste una parte muy importante en mi vida, pero si se que desde que te conozco todo se siente diferente, me gusta como me haces sentir, como me haces reir cuando estoy estresado, conviertes mis dias tristes en dias felices, te quiero para toda la vida, tener una familia, hijos, y contarles cómo me enamoré de ti, estoy muy orgulloso de ti, por que te esfuerzas todos los dias para ser mejor, eres una gran mujer🥰, tu me inspiras a ser mejor cada dia, eres la mejor novia que pude haber pedido, no se que nos depare en el futuro pero si se que te quiero a mi lado el resto de mi vida, gracias por aguantarme a pesar de las situaciones, Te amo hoy y siempre. ❤️
+    </p>
+
+    <div class="fotos">
+        <img src="foto1.JPG" alt="Foto 1">
+        <img src="foto2.JPG" alt="Foto 2">
+    </div>
+</div>
+
+<!-- Pon el archivo mmxx.mp3 en la misma carpeta -->
+<audio id="musica" src="mmxx.mp3.mp3"></audio>
+
+<script>
+function abrirCarta(){
+    document.getElementById("carta").style.display = "block";
+    document.getElementById("boton").style.display = "none";
+
+    const musica = document.getElementById("musica");
+    musica.play();
+}
+
+/* Crear corazones dinámicos */
+setInterval(()=>{
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = (Math.random() * 20 + 15) + "px";
+    corazon.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },6000);
+},500);
+</script>
+
+</body>
+</html>
